@@ -1,0 +1,252 @@
+import React from "react";
+
+// Botsquad - Single-file React component (TailwindCSS classes assumed available)
+// Modern, responsive, professional one-page site with multiple sections
+
+export default function BotsquadSite() {
+  return (
+    <div className="min-h-screen font-sans text-gray-900 bg-white">
+      {/* NAV */}
+      <header className="fixed w-full bg-white/80 backdrop-blur-md z-40">
+        <div className="max-w-6xl mx-auto flex items-center justify-between p-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[#0044cc] to-[#2b6ef6] flex items-center justify-center text-white font-bold">BS</div>
+            <div>
+              <h1 className="text-lg font-semibold">Botsquad</h1>
+              <p className="text-xs text-gray-600">Design & Dev • Website Solutions</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex gap-6 items-center text-sm">
+            <a href="#home" className="hover:text-[#0044cc]">Accueil</a>
+            <a href="#about" className="hover:text-[#0044cc]">À propos</a>
+            <a href="#portfolio" className="hover:text-[#0044cc]">Portfolio</a>
+            <a href="#services" className="hover:text-[#0044cc]">Services</a>
+            <a href="#pricing" className="hover:text-[#0044cc]">Tarifs</a>
+            <a href="#contact" className="hover:text-[#0044cc]">Contact</a>
+          </nav>
+          <a href="#contact" className="hidden md:inline-block bg-[#0044cc] text-white px-4 py-2 rounded-lg text-sm">Demander un devis</a>
+          <button className="md:hidden p-2">☰</button>
+        </div>
+      </header>
+
+      {/* HERO / Accueil */}
+      <section id="home" className="pt-24">
+        <div className="relative h-[72vh] max-h-[900px] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=5c8c1cf9c3a3b6f82f6a0e7a3d4b2c9c"
+            alt="Hero background"
+            className="absolute inset-0 w-full h-full object-cover brightness-75"
+          />
+          <div className="relative z-10 max-w-6xl mx-auto h-full flex flex-col justify-center items-start p-6">
+            <span className="inline-block bg-white/10 text-white px-3 py-1 rounded-full text-sm mb-3">Agence digitale</span>
+            <h2 className="text-4xl md:text-6xl font-extrabold leading-tight text-white max-w-3xl">
+              Transformez votre présence en ligne avec <span className="text-[#ffd257]">Botsquad</span>
+            </h2>
+            <p className="mt-6 text-white/90 max-w-xl">Design moderne, sites responsives et solutions e‑commerce. Nous créons des expériences web impactantes, optimisées pour convertir.</p>
+            <div className="mt-8 flex gap-4">
+              <a href="#services" className="bg-white text-[#0044cc] px-5 py-3 rounded-md font-medium">Nos services</a>
+              <a href="#portfolio" className="border border-white text-white px-5 py-3 rounded-md">Voir le portfolio</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section id="about" className="max-w-6xl mx-auto p-6 md:p-12">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h3 className="text-lg text-[#0044cc] font-semibold">À propos</h3>
+            <h2 className="text-3xl font-bold mt-2">Qui sommes‑nous ?</h2>
+            <p className="mt-4 text-gray-700 leading-relaxed">Botsquad est une agence web spécialisée dans la création de sites vitrines, boutiques en ligne et portfolios modernes. Nous combinons design réfléchi, performance technique et SEO de base pour aider les petites entreprises et les créatifs à se démarquer.</p>
+            <p className="mt-4 text-gray-700">Notre histoire : fondée par une petite équipe de designers et devs passionnés, nous avons livré des dizaines de projets — du portfolio personnel au site e‑commerce. Chaque projet commence par une stratégie claire et une attention particulière aux détails UX.</p>
+            <ul className="mt-6 grid grid-cols-2 gap-2 text-sm text-gray-600">
+              <li>✅ Design moderne & responsive</li>
+              <li>✅ Hébergement & maintenance</li>
+              <li>✅ SEO de base</li>
+              <li>✅ Support & évolutivité</li>
+            </ul>
+          </div>
+          <div className="rounded-xl overflow-hidden shadow-lg">
+            <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=4d4f0e8c1bf5d6e4b8e3b6c9b1f0e6a1" alt="À propos" className="w-full h-80 object-cover" />
+          </div>
+        </div>
+      </section>
+
+      {/* PORTFOLIO / GALLERY */}
+      <section id="portfolio" className="bg-gray-50 py-12">
+        <div className="max-w-6xl mx-auto p-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-lg text-[#0044cc] font-semibold">Portfolio</h3>
+              <h2 className="text-2xl font-bold mt-1">Nos réalisations</h2>
+            </div>
+            <a href="#contact" className="text-sm text-[#0044cc]">Demander un projet similaire →</a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[1,2,3,4,5,6].map((i) => (
+              <div key={i} className="rounded-lg overflow-hidden bg-white shadow">
+                <img src={`https://images.unsplash.com/photo-15${i}00?auto=format&fit=crop&w=1200&q=60`} alt={`Projet ${i}`} className="w-full h-48 object-cover" onError={(e)=>{e.currentTarget.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=5c8c1cf9c3a3b6f82f6a0e7a3d4b2c9c'}}/>
+                <div className="p-4">
+                  <h4 className="font-semibold">Projet {i}</h4>
+                  <p className="text-sm text-gray-600 mt-2">Brief court. Site vitrine / e‑commerce / identité visuelle.</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES */}
+      <section id="services" className="max-w-6xl mx-auto p-6 md:p-12">
+        <div className="grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <h3 className="text-lg text-[#0044cc] font-semibold">Services</h3>
+            <h2 className="text-3xl font-bold mt-2">Ce que nous proposons</h2>
+            <p className="mt-4 text-gray-700">Des solutions claires et adaptées selon votre projet — du site de présentation au e‑commerce complet. Ci‑dessous les types de projets et leurs prix de départ (montants affichés = prix plancher indiqué par défaut).</p>
+
+            <div className="mt-6 space-y-4">
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Site vitrine</h4>
+                <p className="text-sm text-gray-600">Présenter une entreprise ou un projet (4-5 pages)</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">500 €</span></div>
+              </div>
+
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Site e‑commerce</h4>
+                <p className="text-sm text-gray-600">Vendre des produits en ligne (WooCommerce / Shopify)</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">1 500 €</span></div>
+              </div>
+
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Blog ou portfolio</h4>
+                <p className="text-sm text-gray-600">Pour un créatif ou un écrivain — site simple</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">300 €</span></div>
+              </div>
+
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Site sur‑mesure</h4>
+                <p className="text-sm text-gray-600">Design + fonctionnalités personnalisées</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">2 000 €</span></div>
+              </div>
+            </div>
+          </div>
+
+          {/* pricing/retainers */}
+          <div>
+            <h3 className="text-sm text-gray-600">Formules mensuelles</h3>
+            <div className="mt-4 grid sm:grid-cols-2 gap-4">
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Basic</h4>
+                <p className="text-sm text-gray-600">Site vitrine simple (hébergement, support de base)</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">30 €/mois</span></div>
+              </div>
+
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Standard</h4>
+                <p className="text-sm text-gray-600">SEO de base, mises à jour mensuelles, sécurité</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">70 €/mois</span></div>
+              </div>
+
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">Premium</h4>
+                <p className="text-sm text-gray-600">Maintenance complète + design personnalisé</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">120 €/mois</span></div>
+              </div>
+
+              <div className="p-4 border rounded-lg">
+                <h4 className="font-semibold">E‑commerce</h4>
+                <p className="text-sm text-gray-600">Boutique, gestion produits, support prioritaire</p>
+                <div className="mt-2 font-bold">À partir de <span className="text-[#0044cc]">150 €/mois</span></div>
+              </div>
+            </div>
+
+            <div className="mt-6 text-sm text-gray-600">* Les montants affichés sont les prix plancher pour chaque gamme (si une fourchette était indiquée, nous avons pris le montant le plus petit).</div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING HIGHLIGHT */}
+      <section id="pricing" className="py-12 bg-gradient-to-r from-white to-gray-50">
+        <div className="max-w-6xl mx-auto p-6">
+          <h3 className="text-lg text-[#0044cc] font-semibold">Tarifs</h3>
+          <h2 className="text-2xl font-bold mt-2">Exemples de tarifs (prix de départ)</h2>
+
+          <div className="mt-6 grid md:grid-cols-4 gap-4">
+            <div className="p-6 border rounded-lg text-center">
+              <div className="text-sm text-gray-600">Site vitrine</div>
+              <div className="text-3xl font-bold mt-3">500 €</div>
+            </div>
+            <div className="p-6 border rounded-lg text-center">
+              <div className="text-sm text-gray-600">E‑commerce</div>
+              <div className="text-3xl font-bold mt-3">1 500 €</div>
+            </div>
+            <div className="p-6 border rounded-lg text-center">
+              <div className="text-sm text-gray-600">Blog / Portfolio</div>
+              <div className="text-3xl font-bold mt-3">300 €</div>
+            </div>
+            <div className="p-6 border rounded-lg text-center">
+              <div className="text-sm text-gray-600">Site sur‑mesure</div>
+              <div className="text-3xl font-bold mt-3">2 000 €</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="max-w-6xl mx-auto p-6 md:p-12">
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 className="text-lg text-[#0044cc] font-semibold">Contact</h3>
+            <h2 className="text-2xl font-bold mt-2">Parlons de votre projet</h2>
+            <p className="mt-4 text-gray-700">Remplissez le formulaire ou contactez‑nous directement via les réseaux sociaux.</p>
+
+            <form className="mt-6 space-y-4" onSubmit={(e)=>{e.preventDefault(); alert('Merci ! Le formulaire a été soumis (formulaire démo).');}}>
+              <div>
+                <label className="text-sm">Nom</label>
+                <input required className="w-full mt-1 p-3 border rounded-md" placeholder="Votre nom" />
+              </div>
+              <div>
+                <label className="text-sm">Email</label>
+                <input type="email" required className="w-full mt-1 p-3 border rounded-md" placeholder="email@exemple.com" />
+              </div>
+              <div>
+                <label className="text-sm">Message</label>
+                <textarea required className="w-full mt-1 p-3 border rounded-md" rows={5} placeholder="Décrivez votre projet..."></textarea>
+              </div>
+              <button className="bg-[#0044cc] text-white px-6 py-3 rounded-md">Envoyer</button>
+            </form>
+
+            <div className="mt-6 text-sm text-gray-600">
+              <div>📍 Adresse : Montréal, QC, Canada (exemple)</div>
+              <div className="mt-2">📞 Téléphone : +1 (555) 123‑4567</div>
+              <div className="mt-2">✉️ Email : hello@botsquad.example</div>
+
+              <div className="mt-4 flex items-center gap-3">
+                <a href="#" aria-label="Twitter">Twitter</a>
+                <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                <a href="#" aria-label="Instagram">Instagram</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div className="rounded-lg overflow-hidden border">
+              {/* Placeholder map - replace iframe src with your embed key */}
+              <iframe title="map" className="w-full h-96 border-0" src="https://www.google.com/maps?q=montreal&output=embed"></iframe>
+            </div>
+            <div className="mt-4 text-sm text-gray-600">Suivez‑nous sur les réseaux pour voir les dernières créations.</div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t mt-12">
+        <div className="max-w-6xl mx-auto p-6 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-sm text-gray-600">© {new Date().getFullYear()} Botsquad — Tous droits réservés.</div>
+          <div className="text-sm text-gray-600">Designed with ❤ • Palette: #0044cc / #ffffff • Typo: Sans‑serif</div>
+        </div>
+      </footer>
+    </div>
+  );
+}
